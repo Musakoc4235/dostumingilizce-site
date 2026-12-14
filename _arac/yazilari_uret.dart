@@ -28,7 +28,10 @@ const aylar = [
 
 class Yazi {
   String slug = '', baslik = '', aciklama = '', tarih = varsayilanTarih;
+  String guncellendi = '';
   String h1 = '', govde = '';
+  /// Son değişiklik tarihi: "- güncellendi:" satırı varsa o, yoksa yayın tarihi.
+  String get sonTarih => guncellendi.isEmpty ? tarih : guncellendi;
   String get adres => '$site/yazilar/$slug/';
   String get tarihYazi {
     final p = tarih.split('-').map(int.parse).toList();
@@ -43,8 +46,13 @@ String kacis(String s) => s
 
 String nitelik(String s) => kacis(s).replaceAll('"', '&quot;');
 
-String satirIci(String s) => kacis(s).replaceAllMapped(
-    RegExp(r'\*\*(.+?)\*\*'), (m) => '<strong>${m[1]}</strong>');
+/// Satır içi biçim: **kalın** ve [metin](/yazilar/slug/) bağlantısı.
+/// Bağlantılar yalnızca site içi (/ ile başlayan) adreslere izin verir.
+String satirIci(String s) => kacis(s)
+    .replaceAllMapped(
+        RegExp(r'\*\*(.+?)\*\*'), (m) => '<strong>${m[1]}</strong>')
+    .replaceAllMapped(RegExp(r'\[([^\]]+)\]\((/[^)\s"]*)\)'),
+        (m) => '<a href="${m[2]}">${m[1]}</a>');
 
 List<String> hucreler(String satir) {
   var s = satir.trim();
@@ -128,6 +136,8 @@ List<Yazi> oku(File f) {
           y.aciklama = deger;
         case 'tarih':
           y.tarih = deger;
+        case 'güncellendi':
+          y.guncellendi = deger;
       }
     }
     if (y.slug.isEmpty || y.baslik.isEmpty || y.aciklama.isEmpty) {
@@ -253,7 +263,7 @@ String yaziSayfasi(Yazi y, List<Yazi> digerleri) {
       'description': y.aciklama,
       'inLanguage': 'tr',
       'datePublished': y.tarih,
-      'dateModified': y.tarih,
+      'dateModified': y.sonTarih,
       'mainEntityOfPage': y.adres,
       'image': '$site/img/paylasim.png',
       'author': yayinci,
@@ -299,9 +309,9 @@ $son''';
 }
 
 String listeSayfasi(List<Yazi> yazilar) {
-  const baslik = 'Yazılar: Çocuğa İngilizce Öğretme Rehberi — Dostum İngilizce';
+  const baslik = 'Yazılar: İngilizce Kelimeler, Okunuşlar ve Günlük Kalıplar — Dostum İngilizce';
   const aciklama =
-      'Çocuğunuza evde İngilizce öğretmek için kelime listeleri, okunuşlar, oyunlar ve velilere pratik öneriler.';
+      'Okunuşlarıyla İngilizce kelime listeleri, günlük konuşma kalıpları, sayılar, saatler ve evde İngilizce öğrenmek için pratik öneriler.';
   final veri = [
     {
       '@context': 'https://schema.org',
@@ -326,9 +336,9 @@ String listeSayfasi(List<Yazi> yazilar) {
 ${bas(baslik: baslik, aciklama: aciklama, adres: '$site/yazilar/', ogTur: 'website', veri: veri)}
 <main class="kap dar">
   <div class="liste-bas">
-    <div class="etiket">Veliler için</div>
+    <div class="etiket">İngilizce rehberi</div>
     <h1>Yazılar</h1>
-    <p>Çocuğunuza evde İngilizce öğretirken işinize yarayacak kelime listeleri, oyunlar ve öneriler.</p>
+    <p>Okunuşlarıyla kelime listeleri, günlük konuşma kalıpları ve evde İngilizce öğrenirken işinize yarayacak öneriler.</p>
   </div>
   <div class="kartlar">
 ${yazilar.map((y) => '''
@@ -473,17 +483,24 @@ void main() {
     yaz('yazilar/${yazilar[i].slug}/index.html',
         yaziSayfasi(yazilar[i], digerleri));
   }
-  yaz('yazilar/index.html', listeSayfasi(yazilar));
+  // Listede en yeni yazılar üstte (aynı tarihliler dosyadaki sırasıyla).
+  final sirali = [
+    for (var i = 0; i < yazilar.length; i++) (i, yazilar[i])
+  ]..sort((a, b) {
+      final t = b.$2.tarih.compareTo(a.$2.tarih);
+      return t != 0 ? t : a.$1.compareTo(b.$1);
+    });
+  yaz('yazilar/index.html', listeSayfasi([for (final s in sirali) s.$2]));
   yaz('yazilar/stil.css', stil.trimLeft());
 
-  final enYeni = yazilar.map((y) => y.tarih).reduce((a, b) => a.compareTo(b) > 0 ? a : b);
+  final enYeni = yazilar.map((y) => y.sonTarih).reduce((a, b) => a.compareTo(b) > 0 ? a : b);
   final harita = StringBuffer()
     ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
     ..writeln('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
     ..writeln('  <url><loc>$site/</loc><lastmod>$enYeni</lastmod></url>')
     ..writeln('  <url><loc>$site/yazilar/</loc><lastmod>$enYeni</lastmod></url>');
   for (final y in yazilar) {
-    harita.writeln('  <url><loc>${y.adres}</loc><lastmod>${y.tarih}</lastmod></url>');
+    harita.writeln('  <url><loc>${y.adres}</loc><lastmod>${y.sonTarih}</lastmod></url>');
   }
   harita
     ..writeln('  <url><loc>$site/gizlilik.html</loc></url>')

@@ -140,6 +140,12 @@ section.bolum{padding:80px 0}
 .sss details[open] summary::after{content:"–"}
 .sss details p{margin:0 0 18px;color:var(--soluk)}
 
+/* Rehber yazılar */
+.rehber{max-width:760px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rehber a{display:block;padding:14px 18px;border:1px solid var(--cizgi);border-radius:14px;font-weight:800;color:inherit;text-decoration:none}
+.rehber a:hover{border-color:var(--mor);color:var(--mor)}
+.rehber-hepsi{text-align:center;margin:18px 0 0;font-weight:800}
+
 /* Son çağrı */
 .son{text-align:center;padding:80px 0;background:var(--zemin2)}
 .son img{width:96px;height:96px;border-radius:24px;margin:0 auto 18px;box-shadow:0 10px 30px rgba(60,20,120,.25)}
@@ -303,6 +309,21 @@ footer .linkler{display:flex;flex-wrap:wrap;gap:10px 22px}
       <details><summary>Birden fazla çocuğum var, ne yapmalıyım?</summary><p>Premium ile 4 çocuğa kadar ayrı profil açabilirsiniz. Her çocuğun ilerlemesi ayrı tutulur.</p></details>
       <details><summary>Aboneliği nasıl iptal ederim?</summary><p>Android'de Google Play → Profil → Ödemeler ve abonelikler; iPhone'da Ayarlar → adınız → Abonelikler bölümünden. Dönem sonuna kadar Premium açık kalır.</p></details>
     </div>
+  </div>
+</section>
+
+<section class="bolum" id="rehber" style="padding-top:0">
+  <div class="kap">
+    <div class="baslik"><h2>Ücretsiz İngilizce rehberleri</h2></div>
+    <ul class="rehber">
+      <li><a href="yazilar/ingilizce-sayilar-1-100-yazilisi-okunusu/">İngilizce sayılar 1'den 100'e</a></li>
+      <li><a href="yazilar/ingilizce-saat-sorma-ve-soyleme/">İngilizce saat sorma ve söyleme</a></li>
+      <li><a href="yazilar/ingilizce-akrabalik-isimleri/">İngilizce akrabalık isimleri</a></li>
+      <li><a href="yazilar/ingilizcede-karsiligi-olmayan-turkce-kaliplar/">İngilizcede karşılığı olmayan Türkçe kalıplar</a></li>
+      <li><a href="yazilar/ingilizce-okunmayan-sessiz-harfler/">İngilizcede okunmayan harfler</a></li>
+      <li><a href="yazilar/ingilizce-hayvan-isimleri-okunuslari/">İngilizce hayvan isimleri</a></li>
+    </ul>
+    <p class="rehber-hepsi"><a href="yazilar/">Bütün yazılar →</a></p>
   </div>
 </section>
 

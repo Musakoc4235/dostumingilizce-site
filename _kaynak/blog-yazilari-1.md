@@ -239,12 +239,15 @@ Renkleri sesli dinlemek ve oyunlarla tekrar etmek için **Dostum İngilizce** uy
 - slug: ingilizce-sayilar-1-20-okunuslari
 - başlık: İngilizce Sayılar 1'den 20'ye: Okunuşları ve Ezberleme Yolları
 - meta açıklama: 1'den 20'ye İngilizce sayılar, yazılışları ve okunuşları. Çocukların sayıları kolayca ezberlemesi için pratik yöntemler.
+- güncellendi: 2026-12-15
 
 İÇERİK
 
 # İngilizce Sayılar: 1'den 20'ye
 
 Sayılar, renklerle birlikte İngilizcenin ilk öğrenilen konularındandır. Yaş söylemek, oyuncak saymak, saat sormak gibi günlük pek çok durumda işe yarar. Aşağıda 1'den 20'ye kadar sayıların yazılışını ve okunuşunu bulacaksınız.
+
+21'den 100'e kadar bütün sayıların tam listesi ve 83, 120 gibi sayıları yazmanın kuralı için [İngilizce sayılar 1'den 100'e](/yazilar/ingilizce-sayilar-1-100-yazilisi-okunusu/) yazısına bakabilirsiniz.
 
 ## 1'den 10'a
 
