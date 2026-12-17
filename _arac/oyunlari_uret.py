@@ -73,6 +73,73 @@ OYUNLAR = [
 <p>Çoğu kelime oyunu tanımayı çalıştırır: doğru resmi ya da şıkkı seçersiniz. Harf Dizme ise <strong>yazmayı</strong> çalıştırır. İngilizcede kelimeler yazıldığı gibi okunmadığı için (<em>knife</em>, <em>lamb</em>) harf sırasını görmek ve dizmek, yazılışın akılda kalmasına çok yardımcı olur.</p>
 """,
     },
+    {
+        "kod": "hizli", "yol": "hizli-tur", "simge": "⏱️",
+        "ad": "Hızlı Tur",
+        "baslik": "Hızlı Tur: 60 Saniyede Kaç İngilizce Kelime Bilirsin?",
+        "aciklama": "60 saniyelik İngilizce kelime yarışı. Resmi ve kelimeyi gör, Türkçesini seç. Rekorunu kır, sonucunu paylaş. Ücretsiz ve sesli.",
+        "kisa": "60 saniyede kaç kelime bilirsin? Rekorunu kır.",
+        "metin": """
+<h2>Hızlı Tur nasıl oynanır?</h2>
+<p>Ekrana bir resim ve İngilizce kelimesi gelir, altında dört Türkçe şık vardır. Doğru şıkka dokunun, kelime sesli okunur ve hemen sıradaki gelir. Süre 60 saniye. Amaç, süre bitene kadar olabildiğince çok kelime bilmek.</p>
+<p><strong>Yanlışın cezası yok:</strong> süre kesilmez, puan düşmez. Yanlışta doğru cevap gösterilir ve oyun devam eder. En iyi puanınız tarayıcıda saklanır, bir sonraki oyunda rekorunuzu kırmaya çalışırsınız.</p>
+<h2>Neden süreli?</h2>
+<p>Bir kelimeyi "bilmek" ile onu hemen hatırlamak farklı şeylerdir. Konuşurken düşünmeye vakit yoktur. Hızlı Tur, öğrenilmiş kelimelerin akla hızlı gelmesini çalıştırır.</p>
+""",
+    },
+    {
+        "kod": "dy", "yol": "dogru-mu-yanlis-mi", "simge": "✅",
+        "ad": "Doğru mu Yanlış mı?",
+        "baslik": "Doğru mu Yanlış mı? İngilizce Kelime Oyunu (60 Saniye)",
+        "aciklama": "Resim ve İngilizce kelime uyuyor mu? 60 saniyede hızlı karar ver. Kelimeler sesli okunur, okuma bilmeyenler de oynar. Ücretsiz.",
+        "kisa": "Kelime resmi anlatıyor mu? Hızlı karar ver.",
+        "metin": """
+<h2>Doğru mu Yanlış mı nasıl oynanır?</h2>
+<p>Bir resim ve bir İngilizce kelime görünür, kelime aynı anda sesli okunur. Kelime resmi anlatıyorsa yeşil <strong>Doğru</strong>, anlatmıyorsa kırmızı <strong>Yanlış</strong> düğmesine basın. 60 saniyede kaç doğru yapabileceğinizi görün.</p>
+<h2>Gerçekten bilgiyi ölçer</h2>
+<p>Şıklı sorularda bilmeseniz de eleyerek doğruyu bulabilirsiniz. Burada eleyecek bir şey yok: kelimeyi biliyorsanız bir saniyede cevaplarsınız. Bu yüzden hangi kelimeleri gerçekten öğrendiğinizi en iyi gösteren oyun budur. Yanlış cevapta doğru eşleşme ekranda gösterilir.</p>
+""",
+    },
+    {
+        "kod": "hafiza", "yol": "hafiza-eslestirme", "simge": "🃏",
+        "ad": "Hafıza Eşleştirme",
+        "baslik": "İngilizce Hafıza Oyunu: Kartları Aç, Resmi ve Kelimeyi Eşleştir",
+        "aciklama": "Kapalı kartları aç, resmi ve İngilizcesini eşleştir. Hem hafızayı hem İngilizce kelimeleri çalıştıran ücretsiz, sesli hafıza oyunu.",
+        "kisa": "Kapalı kartlarda resmi ve İngilizcesini bul.",
+        "metin": """
+<h2>Hafıza Eşleştirme nasıl oynanır?</h2>
+<p>12 kapalı kart var: 6 resim ve bu resimlerin İngilizceleri. İki kart açın. Resim ile kelimesi eşleşirse kartlar açık kalır ve kelime sesli okunur. Eşleşmezse kartlar tekrar kapanır, yerlerini aklınızda tutup tekrar deneyin. Bütün çiftleri en az hamlede bulmaya çalışın.</p>
+<h2>Hatırlamak kelimeyi kalıcı yapar</h2>
+<p>Derste kelime hep gözünüzün önündedir. Bu oyunda ise kartın nerede olduğunu ve üstünde ne yazdığını hatırlamanız gerekir. Kelimeyi zihinde tutmaya çalışmak, onu kalıcı hale getirmenin en etkili yollarından biridir. Aile içinde sırayla oynamak için de çok uygundur.</p>
+""",
+    },
+    {
+        "kod": "avi", "yol": "kelime-avi", "simge": "🔍",
+        "ad": "Kelime Avı",
+        "baslik": "İngilizce Kelime Avı (Bulmaca): Harf Karesinde Gizli Kelimeleri Bul",
+        "aciklama": "Harf karesinde gizlenmiş İngilizce kelimeleri bul. Altta Türkçeleri yazıyor, sen İngilizcesini ara. Ücretsiz online İngilizce kelime bulmacası.",
+        "kisa": "Harf karesinde gizli İngilizce kelimeleri bul.",
+        "metin": """
+<h2>Kelime Avı nasıl oynanır?</h2>
+<p>9x9 harf karesinde 5 İngilizce kelime gizli. Kelimeler soldan sağa, yukarıdan aşağıya ya da çapraz yerleştirilmiştir. Altta kelimelerin <strong>Türkçesi</strong> yazar, siz İngilizcesini karede ararsınız. Bulduğunuz kelimenin ilk harfine, sonra son harfine dokunun. Kelime yeşile döner ve sesli okunur.</p>
+<h2>Süre yok, sakin bir bulmaca</h2>
+<p>Kelime Avı bilerek süresiz. Acele etmeden harflere bakmak, İngilizce kelimelerin yazılışını tanımayı çalıştırır. Okumaya başlamış çocuklar ve gençler için idealdir. Her oyunda yeni bir kare ve yeni kelimeler gelir.</p>
+""",
+    },
+    {
+        "kod": "kulak", "yol": "kulak-avcisi", "simge": "👂",
+        "ad": "Kulak Avcısı",
+        "baslik": "Kulak Avcısı: İngilizce Dinleme Oyunu (Duy ve Doğru Resmi Bul)",
+        "aciklama": "İngilizce kelimeyi dinle, altı resimden doğrusunu bul. Ekranda yazı yok, sadece kulak çalışır. Ücretsiz İngilizce dinleme ve kelime oyunu.",
+        "kisa": "Kelimeyi dinle, doğru resme dokun. Yazı yok.",
+        "metin": """
+<h2>Kulak Avcısı nasıl oynanır?</h2>
+<p>Bir İngilizce kelime sesli okunur, ekranda altı resim vardır. Duyduğunuz kelimenin resmine dokunun. Kelime ekranda <strong>yazmaz</strong>, yalnızca dinleyerek bulursunuz. Tekrar duymak için "Tekrar dinle" düğmesine basın. Süre 60 saniye.</p>
+<p>Yanlış resme dokunursanız ceza yok. Kelimenin yazılışı ipucu olarak belirir, doğru resmi bulunca sıradakine geçilir. Puan yalnızca ilk denemede bildiğiniz kelimeler için verilir.</p>
+<h2>Dinleme, en çok ihmal edilen beceri</h2>
+<p>İngilizce öğrenenlerin çoğu kelimeyi görünce tanır ama duyunca tanıyamaz. Kulak Avcısı tam bunu çalıştırır. Okuma gerektirmediği için okula başlamamış küçükler için de en uygun oyunlardan biridir.</p>
+""",
+    },
 ]
 
 GTAG = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDPLSR63"></script>
@@ -219,7 +286,7 @@ def liste_sayfasi():
         f'<a class="oyun-karti" href="/oyunlar/{o["yol"]}/"><span class="simge">{o["simge"]}</span><b>{html.escape(o["ad"])}</b><span>{html.escape(o["kisa"])}</span><em>Oyna →</em></a>'
         for o in OYUNLAR)
     baslik = "Ücretsiz İngilizce Kelime Oyunları (Online, Sesli)"
-    aciklama = f"Tarayıcıda hemen oynanan ücretsiz İngilizce oyunları: Günün Kelimeleri, Balon Patlat, Kelime Eşleştirme, Harf Dizme. {KELIME_SAYISI} resimli ve sesli kelime, üyelik yok."
+    aciklama = f"Tarayıcıda hemen oynanan 9 ücretsiz İngilizce oyunu: Günün Kelimeleri, Balon Patlat, Kelime Avı, Hafıza, Hızlı Tur ve daha fazlası. {KELIME_SAYISI} resimli ve sesli kelime, üyelik yok."
     govde = f"""<nav class="iz" aria-label="Neredesiniz"><a href="/">Ana sayfa</a> › Oyunlar</nav>
 <h1>Ücretsiz İngilizce Oyunları</h1>
 <p class="alt-baslik">Tarayıcıda hemen oyna: indirme yok, üyelik yok. Her kelime resimli ve sesli.</p>
@@ -235,11 +302,15 @@ def liste_sayfasi():
 <li><strong>Balon Patlat:</strong> Hareketli ve eğlenceli. Kelimeyi okuyup bulmayı çalıştırır.</li>
 <li><strong>Kelime Eşleştirme:</strong> En kolayı. Kelimeye dokununca sesi duyulduğu için okuma bilmeyenler de oynar.</li>
 <li><strong>Harf Dizme:</strong> Kelimelerin yazılışını öğretir. İlkokul ve üstü için.</li>
+<li><strong>Hızlı Tur ve Doğru mu Yanlış mı:</strong> 60 saniyelik yarışlar. Rekor kırmayı sevenler için.</li>
+<li><strong>Hafıza Eşleştirme:</strong> Hem hafızayı hem kelimeyi çalıştırır. Aile içinde sırayla oynamaya uygun.</li>
+<li><strong>Kelime Avı:</strong> Süresiz, sakin bir bulmaca. Okumaya başlamış çocuklar ve gençler için.</li>
+<li><strong>Kulak Avcısı:</strong> Sadece dinleyerek oynanır. Okuma bilmeyen küçükler için de uygun.</li>
 </ul>
 <h2>Evde ekransız oyun da isterseniz</h2>
 <p>Malzemesiz oynanabilecek İngilizce oyunları için <a href="/yazilar/evde-oynanan-ingilizce-oyunlari/">Evde Oynanabilecek 8 İngilizce Oyunu</a> yazımıza bakın.</p>
 <h2>Daha fazla oyun: Dostum İngilizce uygulaması</h2>
-<p>Uygulamada bu oyunlara ek olarak Kelime Avı, Hafıza Eşleştirme, Kulak Avcısı, Telaffuz Yarışı ve daha fazlası; ayrıca resimli dersler, hikâyeler ve şarkılar var.</p>
+<p>Uygulamada bu oyunlara ek olarak mikrofona söyleyerek oynanan Telaffuz Yarışı, Sincap Diyor ki, Sincabın Marketi gibi oyunlar; ayrıca resimli dersler, hikâyeler, şarkılar ve boyama var.</p>
 {magaza("liste")}
 </article>
 <p class="kaynak">Çizimler: Microsoft Fluent Emoji (MIT) ve Twemoji (CC-BY 4.0).</p>"""

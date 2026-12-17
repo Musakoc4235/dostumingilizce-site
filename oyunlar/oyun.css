@@ -94,3 +94,29 @@
 .oyun-karti span{color:var(--soluk);font-weight:700;font-size:15.5px;line-height:1.45}
 .oyun-karti em{font-style:normal;color:var(--mor);font-weight:900;margin-top:auto}
 .kaynak{color:var(--soluk);font-size:13px;margin-top:28px}
+
+/* Hafıza */
+.hafiza-tahta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hkart{position:relative;aspect-ratio:1/1;border:0;border-radius:16px;background:transparent;padding:0;cursor:pointer;font:inherit;perspective:600px}
+.hkart .arka,.hkart .on{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .3s}
+.hkart .arka{background:#fde68a;color:#5b21b6;font-size:38px;font-weight:900;box-shadow:0 4px 0 #d97706}
+.hkart .on{background:#fff;color:var(--yazi);font-weight:900;font-size:clamp(15px,4vw,20px);transform:rotateY(180deg);padding:6px;text-align:center}
+.hkart .on img{width:70%;height:70%;object-fit:contain}
+.hkart.acik .arka{transform:rotateY(180deg)}
+.hkart.acik .on{transform:rotateY(0)}
+.hkart.tamam .on{background:#22c55e;color:#fff}
+
+/* Kelime avı */
+.av-kare{display:grid;gap:4px;background:#fff;border-radius:18px;padding:8px;margin-bottom:14px}
+.av-harf{aspect-ratio:1/1;border:0;border-radius:8px;background:#f3eefe;color:#1f1633;font:inherit;font-weight:900;font-size:clamp(15px,4.6vw,22px);text-transform:uppercase;cursor:pointer;padding:0}
+.av-harf.secili{background:#fde68a}
+.av-harf.bulundu{background:#22c55e;color:#fff}
+.av-harf.yanlis{background:#ef4444;color:#fff}
+.av-liste{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.av-kelime{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px}
+.av-kelime.bulundu{background:#22c55e;text-decoration:none}
+
+/* Kulak avcısı: 6 resim */
+.siklar.uclu{grid-template-columns:repeat(3,1fr)}
+.siklar.uclu .sik{min-height:96px}
+.siklar.uclu .sik img{width:72px;height:72px}
