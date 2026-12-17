@@ -142,7 +142,15 @@ OYUNLAR = [
     },
 ]
 
-GTAG = """<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5319272253292141" crossorigin="anonymous"></script>
+GTAG = """<script>
+  /* Çerez izni: Google araçları ziyaretçi "Kabul et" diyene kadar çerez kullanmaz (cerez.js). */
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+  try { if (localStorage.getItem('dostum_cerez') === 'evet') gtag('consent', 'update', {ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted'}); } catch (e) {}
+</script>
+<script src="/cerez.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5319272253292141" crossorigin="anonymous"></script>
 <script>(window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDPLSR63"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18588037825"></script>
