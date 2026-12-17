@@ -73,6 +73,11 @@ OYUNLAR = [
 <p>Çoğu kelime oyunu tanımayı çalıştırır: doğru resmi ya da şıkkı seçersiniz. Harf Dizme ise <strong>yazmayı</strong> çalıştırır. İngilizcede kelimeler yazıldığı gibi okunmadığı için (<em>knife</em>, <em>lamb</em>) harf sırasını görmek ve dizmek, yazılışın akılda kalmasına çok yardımcı olur.</p>
 """,
     },
+]
+
+# Bu 5 oyun uygulamada Premium (games_screen.dart). Satın alanlara haksızlık olmasın diye
+# sitede OYNANMAZ; eski linkler "uygulamada" sayfasına düşer (noindex, site haritasında yok).
+PREMIUM = [
     {
         "kod": "hizli", "yol": "hizli-tur", "simge": "⏱️",
         "ad": "Hızlı Tur",
@@ -168,6 +173,14 @@ GTAG = """<script>
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-.9.6-1.2z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6L17 15.6l4.1-2.3c1.2-.7 1.2-1.9 0-2.6z"/><path fill="#4285F4" d="M3.6 22.2c.3.2.8.2 1.3-.1L17 15.6 13.4 12z"/><path fill="#EA4335" d="M3.6 1.8 13.4 12 17 8.4 4.9 1.9c-.5-.3-1-.3-1.3-.1z"/></svg>'
 APPLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>'
+
+
+def indir_kutusu(kaynak, baslik="📲 Bu oyun ve 12 oyun daha Dostum İngilizce uygulamasında"):
+    return f"""<section class="indir-kutu">
+  <b>{baslik}</b>
+  <p>Resimli dersler, telaffuz alıştırması, hikâyeler ve şarkılar. Ücretsiz indir, hemen başla.</p>
+  {magaza(kaynak)}
+</section>"""
 
 
 def magaza(kaynak):
@@ -280,10 +293,11 @@ def oyun_sayfasi(o):
 <p class="alt-baslik">{html.escape(o["kisa"])} Ücretsiz, üyelik gerekmez, sesli.</p>
 <div id="oyun" class="sahne" data-oyun="{o["kod"]}"><noscript><div class="perde">Oyunu oynamak için tarayıcıda JavaScript açık olmalı.</div></noscript></div>
 <script src="/oyunlar/oyun.js" defer></script>
+{indir_kutusu(o["kod"])}
 <article class="yazi">
 {o["metin"].strip()}
 <h2>Daha fazlası için: Dostum İngilizce uygulaması</h2>
-<p>Bu oyun Dostum İngilizce uygulamasının kelimeleri ve sesleriyle hazırlandı. Uygulamada resimli dersler, telaffuz alıştırması, hikâyeler, şarkılar ve 13 oyun var.</p>
+<p>Bu oyun Dostum İngilizce uygulamasının kelimeleri ve sesleriyle hazırlandı. Uygulamada resimli dersler, telaffuz alıştırması, hikâyeler, şarkılar ve 13 oyun var: Hızlı Tur, Kelime Avı, Kulak Avcısı, Hafıza Eşleştirme, Telaffuz Yarışı ve daha fazlası.</p>
 {magaza(o["kod"])}
 </article>
 {diger(o)}
@@ -296,10 +310,11 @@ def liste_sayfasi():
         f'<a class="oyun-karti" href="/oyunlar/{o["yol"]}/"><span class="simge">{o["simge"]}</span><b>{html.escape(o["ad"])}</b><span>{html.escape(o["kisa"])}</span><em>Oyna →</em></a>'
         for o in OYUNLAR)
     baslik = "Ücretsiz İngilizce Kelime Oyunları (Online, Sesli)"
-    aciklama = f"Tarayıcıda hemen oynanan 9 ücretsiz İngilizce oyunu: Günün Kelimeleri, Balon Patlat, Kelime Avı, Hafıza, Hızlı Tur ve daha fazlası. {KELIME_SAYISI} resimli ve sesli kelime, üyelik yok."
+    aciklama = f"Tarayıcıda hemen oynanan ücretsiz İngilizce oyunları: Günün Kelimeleri, Balon Patlat, Kelime Eşleştirme, Harf Dizme. {KELIME_SAYISI} resimli ve sesli kelime, üyelik yok."
     govde = f"""<nav class="iz" aria-label="Neredesiniz"><a href="/">Ana sayfa</a> › Oyunlar</nav>
 <h1>Ücretsiz İngilizce Oyunları</h1>
-<p class="alt-baslik">Tarayıcıda hemen oyna: indirme yok, üyelik yok. Her kelime resimli ve sesli.</p>
+<p class="alt-baslik">Tarayıcıda hemen oyna, üyelik yok. Her kelime resimli ve sesli.</p>
+{indir_kutusu("liste_ust", "📲 13 oyunun hepsi Dostum İngilizce uygulamasında")}
 <div class="oyun-kartlari">
 {kartlar}
 </div>
@@ -312,21 +327,31 @@ def liste_sayfasi():
 <li><strong>Balon Patlat:</strong> Hareketli ve eğlenceli. Kelimeyi okuyup bulmayı çalıştırır.</li>
 <li><strong>Kelime Eşleştirme:</strong> En kolayı. Kelimeye dokununca sesi duyulduğu için okuma bilmeyenler de oynar.</li>
 <li><strong>Harf Dizme:</strong> Kelimelerin yazılışını öğretir. İlkokul ve üstü için.</li>
-<li><strong>Hızlı Tur ve Doğru mu Yanlış mı:</strong> 60 saniyelik yarışlar. Rekor kırmayı sevenler için.</li>
-<li><strong>Hafıza Eşleştirme:</strong> Hem hafızayı hem kelimeyi çalıştırır. Aile içinde sırayla oynamaya uygun.</li>
-<li><strong>Kelime Avı:</strong> Süresiz, sakin bir bulmaca. Okumaya başlamış çocuklar ve gençler için.</li>
-<li><strong>Kulak Avcısı:</strong> Sadece dinleyerek oynanır. Okuma bilmeyen küçükler için de uygun.</li>
 </ul>
 <h2>Evde ekransız oyun da isterseniz</h2>
 <p>Malzemesiz oynanabilecek İngilizce oyunları için <a href="/yazilar/evde-oynanan-ingilizce-oyunlari/">Evde Oynanabilecek 8 İngilizce Oyunu</a> yazımıza bakın.</p>
 <h2>Daha fazla oyun: Dostum İngilizce uygulaması</h2>
-<p>Uygulamada bu oyunlara ek olarak mikrofona söyleyerek oynanan Telaffuz Yarışı, Sincap Diyor ki, Sincabın Marketi gibi oyunlar; ayrıca resimli dersler, hikâyeler, şarkılar ve boyama var.</p>
+<p>Uygulamada bu oyunlara ek olarak Hızlı Tur, Doğru mu Yanlış mı, Hafıza Eşleştirme, Kelime Avı, Kulak Avcısı, mikrofona söyleyerek oynanan Telaffuz Yarışı, Sincap Diyor ki ve Sincabın Marketi var; ayrıca resimli dersler, hikâyeler, şarkılar ve boyama.</p>
 {magaza("liste")}
 </article>
 <p class="kaynak">Çizimler: Microsoft Fluent Emoji (MIT) ve Twemoji (CC-BY 4.0).</p>"""
     liste_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": baslik,
                 "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/oyunlar/{o['yol']}/", "name": o["ad"]} for i, o in enumerate(OYUNLAR)]}
     return sayfa(baslik, aciklama, "", govde, [liste_ld, kirinti()])
+
+
+def premium_sayfasi(o):
+    ucretsiz = "".join(f'<li><a href="/oyunlar/{x["yol"]}/">{x["simge"]} {html.escape(x["ad"])}</a></li>' for x in OYUNLAR)
+    govde = f"""<nav class="iz" aria-label="Neredesiniz"><a href="/">Ana sayfa</a> › <a href="/oyunlar/">Oyunlar</a></nav>
+<h1>{o["simge"]} {html.escape(o["ad"])}</h1>
+<p class="alt-baslik">{html.escape(o["kisa"])}</p>
+{indir_kutusu("premium_" + o["kod"])}
+<section class="diger">
+  <h2>Şimdi tarayıcıda ücretsiz oyna</h2>
+  <ul>{ucretsiz}</ul>
+</section>"""
+    return sayfa(o["ad"] + " | Dostum İngilizce uygulamasında", o["aciklama"], o["yol"], govde, [kirinti((o["ad"], f"{SITE}/oyunlar/{o['yol']}/"))]).replace(
+        '<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
 
 
 def yaz(yol, icerik):
@@ -337,6 +362,8 @@ def yaz(yol, icerik):
 yaz(os.path.join(KOK, "oyunlar", "index.html"), liste_sayfasi())
 for o in OYUNLAR:
     yaz(os.path.join(KOK, "oyunlar", o["yol"], "index.html"), oyun_sayfasi(o))
+for o in PREMIUM:
+    yaz(os.path.join(KOK, "oyunlar", o["yol"], "index.html"), premium_sayfasi(o))
 
 # Site haritası
 harita_yolu = os.path.join(KOK, "sitemap.xml")
@@ -345,5 +372,7 @@ for yol in [""] + [o["yol"] + "/" for o in OYUNLAR]:
     loc = f"{SITE}/oyunlar/{yol}"
     if f"<loc>{loc}</loc>" not in harita:
         harita = harita.replace("</urlset>", f"  <url><loc>{loc}</loc><lastmod>{TARIH}</lastmod></url>\n</urlset>")
+for o in PREMIUM:
+    harita = re.sub(r"  <url><loc>" + re.escape(f"{SITE}/oyunlar/{o['yol']}/") + r"</loc>.*?</url>\n", "", harita)
 open(harita_yolu, "w", encoding="utf-8", newline="\n").write(harita)
-print("tamam:", KELIME_SAYISI, "kelime,", len(OYUNLAR), "oyun")
+print("tamam:", KELIME_SAYISI, "kelime,", len(OYUNLAR), "ucretsiz oyun,", len(PREMIUM), "uygulamada sayfasi")

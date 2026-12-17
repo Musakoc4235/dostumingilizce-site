@@ -120,3 +120,7 @@
 .siklar.uclu{grid-template-columns:repeat(3,1fr)}
 .siklar.uclu .sik{min-height:96px}
 .siklar.uclu .sik img{width:72px;height:72px}
+/* Oyun ve liste sayfalarında indirme kutusu (17 Ara 2026: amaç uygulama indirmesi). */
+.indir-kutu{background:linear-gradient(150deg,#8b5cf6 0%,#6d28d9 60%,#5b21b6 100%);color:#fff;border-radius:22px;padding:18px 18px 20px;margin:18px 0 22px;text-align:center}
+.indir-kutu b{display:block;font-size:19px;line-height:1.3;font-weight:900}
+.indir-kutu p{margin:6px 0 14px;opacity:.95}

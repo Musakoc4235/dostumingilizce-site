@@ -9,7 +9,7 @@
   var alan = document.getElementById('oyun');
   if (!alan) return;
   var TUR = alan.getAttribute('data-oyun');
-  var ADLAR = {gunun: 'Günün Kelimeleri', balon: 'Balon Patlat', eslestir: 'Kelime Eşleştirme', harf: 'Harf Dizme', hizli: 'Hızlı Tur', dy: 'Doğru mu Yanlış mı?', hafiza: 'Hafıza Eşleştirme', avi: 'Kelime Avı', kulak: 'Kulak Avcısı'};
+  var ADLAR = {gunun: 'Günün Kelimeleri', balon: 'Balon Patlat', eslestir: 'Kelime Eşleştirme', harf: 'Harf Dizme'};
   var sayac = null; // süreli oyunların zamanlayıcısı
   var PLAY = 'https://play.google.com/store/apps/details?id=com.dostum.ingilizce&utm_source=dostumingilizce.com&utm_campaign=oyun_' + TUR;
   var APPLE = 'https://apps.apple.com/tr/app/id6828153724';
@@ -96,7 +96,7 @@
   function giris(baslik, aciklama, basla, seviyeli) {
     temizle();
     var p = el('div', 'perde');
-    p.appendChild(el('div', 'yildizlar', {gunun: '📅', balon: '🎈', eslestir: '🧩', harf: '🔤', hizli: '⏱️', dy: '✅', hafiza: '🃏', avi: '🔍', kulak: '👂'}[TUR]));
+    p.appendChild(el('div', 'yildizlar', {gunun: '📅', balon: '🎈', eslestir: '🧩', harf: '🔤'}[TUR]));
     p.appendChild(el('h2', '', baslik));
     p.appendChild(el('p', '', aciklama));
     if (seviyeli) {
@@ -130,8 +130,8 @@
     var dg = el('a', 'ince-dugme', 'Diğer oyunlar'); dg.href = KOK; sira.appendChild(dg);
     p.appendChild(sira);
     var c = el('div', 'uygulama-cagri');
-    c.innerHTML = '<b>Devamı uygulamada!</b> Ders, hikâye, şarkı ve daha fazla oyun Dostum İngilizce uygulamasında.' +
-      '<div class="magaza-link"><a href="' + PLAY + '" rel="noopener">Google Play</a><a href="' + APPLE + '" rel="noopener">App Store</a></div>';
+    c.innerHTML = '<b>Bu oyun ve 12 oyun daha uygulamada!</b> Resimli dersler, telaffuz, hikâyeler ve şarkılar. Ücretsiz indir, hemen başla.' +
+      '<div class="magaza-link"><a href="' + PLAY + '" rel="noopener" data-goatcounter-click="play-sonuc-' + TUR + '">📲 Google Play\'den indir</a><a href="' + APPLE + '" rel="noopener" data-goatcounter-click="appstore-sonuc-' + TUR + '">📲 App Store\'dan indir</a></div>';
     p.appendChild(c);
     p.appendChild(el('div', 'reklam-yeri')); // AdSense onayından sonra yalnız burada reklam
     alan.appendChild(p);
@@ -403,277 +403,12 @@
     kelime();
   }
 
-  // ---------- süreli oyunlar için ortak ----------
-  function sureBaslat(sn, kutu, bitince) {
-    if (sayac) clearInterval(sayac);
-    var kalan = sn;
-    kutu.textContent = '⏱️ ' + kalan;
-    sayac = setInterval(function () {
-      kalan--;
-      var k = alan.querySelector('.sure');
-      if (k) k.textContent = '⏱️ ' + kalan;
-      if (kalan <= 0) { clearInterval(sayac); sayac = null; bitince(); }
-    }, 1000);
-    return function () { return kalan; };
-  }
-  function sureliCubuk(sol, oran, sn) {
-    var f = ustCubuk(sol, '', oran);
-    var sag = f.querySelector('.hap:last-child'); sag.classList.add('sure'); sag.textContent = '⏱️ ' + sn;
-    return f;
-  }
-  function rekor(anahtar, puan) {
-    var eski = Number(oku('rekor_' + anahtar) || 0);
-    if (puan > eski) { yaz('rekor_' + anahtar, puan); return eski > 0 ? '🏆 Yeni rekor! (eski: ' + eski + ')' : '🏆 İlk rekorun: ' + puan; }
-    return '🏆 Rekorun: ' + eski;
-  }
-
-  // ---------- 5. Hızlı Tur ----------
-  function hizli() {
-    giris('Hızlı Tur', '60 saniyede kaç kelime bilirsin? Resmi gör, Türkçesini seç. Yanlışın cezası yok.', hizliOyna, true);
-  }
-  function hizliOyna() {
-    var h = havuz();
-    var sira = karistir(h), i = 0, dogru = 0, bitti = false, sure = null;
-    function bitir() {
-      bitti = true;
-      sonuc({baslik: 'Hızlı Tur', skor: String(dogru), not: '60 saniyede bildiğin kelime · ' + rekor('hizli', dogru), tekrar: hizliOyna, konfeti: dogru >= 12,
-        paylas: 'Dostum İngilizce Hızlı Tur: 60 saniyede ' + dogru + ' kelime bildim! ⏱️ Sen kaç yaparsın?'});
-    }
-    function soru() {
-      if (bitti) return;
-      var k = sira[i % sira.length];
-      var yanlislar = karistir(h.filter(function (x) { return x !== k && x.tr !== k.tr; })).slice(0, 3);
-      var siklar = karistir([k].concat(yanlislar));
-      temizle();
-      alan.appendChild(sureliCubuk('✅ ' + dogru, sure ? (60 - sure()) / 60 : 0, sure ? sure() : 60));
-      var kart = el('div', 'soru-kart'); kart.appendChild(resim(k));
-      kart.appendChild(el('div', 'tr', k.en)); kart.appendChild(el('div', 'ipucu', 'Türkçesi hangisi?'));
-      alan.appendChild(kart);
-      var g = el('div', 'siklar'), cevap = false;
-      siklar.forEach(function (s) {
-        var b = el('button', 'sik', s.tr); b.type = 'button'; b.style.fontSize = '18px';
-        b.onclick = function () {
-          if (cevap || bitti) return; cevap = true;
-          var ok = s === k; if (ok) dogru++;
-          b.classList.add(ok ? 'dogru' : 'yanlis');
-          if (!ok) g.children[siklar.indexOf(k)].classList.add('dogru');
-          seslendir(k);
-          setTimeout(function () { i++; soru(); }, ok ? 500 : 1100);
-        };
-        g.appendChild(b);
-      });
-      alan.appendChild(g);
-    }
-    soru();
-    sure = sureBaslat(60, alan.querySelector('.sure'), bitir);
-  }
-
-  // ---------- 6. Doğru mu Yanlış mı? ----------
-  function dy() {
-    giris('Doğru mu Yanlış mı?', 'Kelime resmi anlatıyor mu? Hızlı karar ver! 60 saniye.', dyOyna, true);
-  }
-  function dyOyna() {
-    var h = havuz(), sira = karistir(h), i = 0, dogru = 0, yanlis = 0, bitti = false, sure = null;
-    function bitir() {
-      bitti = true;
-      sonuc({baslik: 'Doğru mu Yanlış mı?', skor: String(dogru), not: dogru + ' doğru, ' + yanlis + ' yanlış · ' + rekor('dy', dogru), tekrar: dyOyna, konfeti: dogru >= 15,
-        paylas: 'Dostum İngilizce Doğru mu Yanlış mı: 60 saniyede ' + dogru + ' doğru! Sen kaç yaparsın?'});
-    }
-    function soru() {
-      if (bitti) return;
-      var k = sira[i % sira.length];
-      var eslesiyor = Math.random() < 0.5;
-      var gosterilen = eslesiyor ? k : karistir(h.filter(function (x) { return x !== k && x.tr !== k.tr; }))[0];
-      temizle();
-      alan.appendChild(sureliCubuk('✅ ' + dogru, sure ? (60 - sure()) / 60 : 0, sure ? sure() : 60));
-      var kart = el('div', 'soru-kart'); kart.appendChild(resim(k));
-      var yazi = el('div', 'tr', gosterilen.en); yazi.style.fontSize = '32px'; kart.appendChild(yazi);
-      kart.appendChild(el('div', 'ipucu', 'Bu resim "' + gosterilen.en + '" mi?'));
-      alan.appendChild(kart);
-      seslendir(gosterilen);
-      var g = el('div', 'siklar'), cevap = false;
-      [[true, '✔ Doğru', '#22c55e'], [false, '✘ Yanlış', '#ef4444']].forEach(function (x) {
-        var b = el('button', 'sik', x[1]); b.type = 'button'; b.style.background = x[2]; b.style.color = '#fff'; b.style.minHeight = '84px'; b.style.fontSize = '24px';
-        b.onclick = function () {
-          if (cevap || bitti) return; cevap = true;
-          var ok = x[0] === eslesiyor;
-          if (ok) dogru++; else { yanlis++; bildir(k.en + ' = ' + k.tr); }
-          b.style.outline = '5px solid ' + (ok ? '#fde68a' : '#1f1633');
-          setTimeout(function () { i++; soru(); }, ok ? 350 : 1300);
-        };
-        g.appendChild(b);
-      });
-      alan.appendChild(g);
-    }
-    soru();
-    sure = sureBaslat(60, alan.querySelector('.sure'), bitir);
-  }
-
-  // ---------- 7. Hafıza Eşleştirme ----------
-  function hafiza() {
-    giris('Hafıza Eşleştirme', 'Kartlar kapalı! Resmi ve İngilizcesini bul. 6 çift.', hafizaOyna, true);
-  }
-  function hafizaOyna() {
-    var kelimeler = karistir(havuz(function (k) { return k.en.length <= 10; })).slice(0, 6);
-    var kartlar = karistir(kelimeler.map(function (k) { return {k: k, resim: true}; }).concat(kelimeler.map(function (k) { return {k: k, resim: false}; })));
-    var acik = [], bulunan = 0, hamle = 0, kilit = false, bas = Date.now();
-    temizle();
-    alan.appendChild(ustCubuk('Çift 0/6', 'Hamle 0', 0));
-    var tahta = el('div', 'hafiza-tahta');
-    kartlar.forEach(function (c) {
-      var b = el('button', 'hkart'); b.type = 'button';
-      var on = el('span', 'on'); if (c.resim) on.appendChild(resim(c.k)); else on.textContent = c.k.en;
-      b.appendChild(el('span', 'arka', '?')); b.appendChild(on);
-      b.onclick = function () {
-        if (kilit || b.classList.contains('acik')) return;
-        b.classList.add('acik'); if (!c.resim) seslendir(c.k);
-        acik.push({b: b, c: c});
-        if (acik.length < 2) return;
-        hamle++;
-        var a = acik[0], d = acik[1]; acik = [];
-        if (a.c.k === d.c.k) {
-          bulunan++; a.b.classList.add('tamam'); d.b.classList.add('tamam'); seslendir(a.c.k);
-          if (bulunan === 6) {
-            var sn = Math.round((Date.now() - bas) / 1000);
-            setTimeout(function () { sonuc({baslik: 'Hafıza Eşleştirme', skor: hamle + ' hamle', yildiz: hamle <= 9 ? 3 : hamle <= 14 ? 2 : 1, not: sn + ' saniye · En az 6 hamlede biter', tekrar: hafizaOyna, konfeti: hamle <= 10}); }, 800);
-          }
-        } else {
-          kilit = true;
-          setTimeout(function () { a.b.classList.remove('acik'); d.b.classList.remove('acik'); kilit = false; }, 900);
-        }
-        var u = alan.querySelectorAll('.ust-cubuk .hap');
-        u[0].textContent = 'Çift ' + bulunan + '/6'; u[1].textContent = 'Hamle ' + hamle;
-        alan.querySelector('.ilerleme i').style.width = (bulunan / 6 * 100) + '%';
-      };
-      tahta.appendChild(b);
-    });
-    alan.appendChild(tahta);
-  }
-
-  // ---------- 8. Kelime Avı ----------
-  function avi() {
-    giris('Kelime Avı', 'Harf karesinde gizli 5 İngilizce kelimeyi bul. Kelimenin ilk harfine, sonra son harfine dokun.', aviOyna, true);
-  }
-  function aviOyna() {
-    var N = 9, YON = [[0, 1], [1, 0], [1, 1]];
-    var aday = karistir(havuz(function (k) { return /^[a-z]{3,8}$/.test(k.en); }));
-    var izgara, yerler, secilen;
-    for (var deneme = 0; deneme < 50; deneme++) {
-      izgara = []; for (var r = 0; r < N; r++) izgara.push(new Array(N).fill(''));
-      yerler = []; secilen = [];
-      for (var a = 0; a < aday.length && secilen.length < 5; a++) {
-        var w = aday[a].en, kondu = false;
-        if (secilen.some(function (x) { return x.en === w; })) continue;
-        for (var t = 0; t < 60 && !kondu; t++) {
-          var y = YON[Math.floor(Math.random() * YON.length)];
-          var r0 = Math.floor(Math.random() * (N - y[0] * (w.length - 1)));
-          var c0 = Math.floor(Math.random() * (N - y[1] * (w.length - 1)));
-          var olur = true;
-          for (var n = 0; n < w.length; n++) { var hcr = izgara[r0 + y[0] * n][c0 + y[1] * n]; if (hcr && hcr !== w[n]) { olur = false; break; } }
-          if (!olur) continue;
-          for (n = 0; n < w.length; n++) izgara[r0 + y[0] * n][c0 + y[1] * n] = w[n];
-          yerler.push({k: aday[a], r: r0, c: c0, y: y}); secilen.push(aday[a]); kondu = true;
-        }
-      }
-      if (secilen.length === 5) break;
-      aday = karistir(aday);
-    }
-    var harfler = 'abcdefghijklmnoprstuwy';
-    for (r = 0; r < N; r++) for (var c = 0; c < N; c++) if (!izgara[r][c]) izgara[r][c] = harfler[Math.floor(Math.random() * harfler.length)];
-    var bulunan = 0, ilk = null, bas = Date.now(), hata = 0;
-    temizle();
-    var TOPLAM = yerler.length;
-    alan.appendChild(ustCubuk('Bulunan 0/' + TOPLAM, '🔍', 0));
-    var kare = el('div', 'av-kare'); kare.lang = 'en'; kare.style.gridTemplateColumns = 'repeat(' + N + ',1fr)';
-    var hucre = [];
-    for (r = 0; r < N; r++) { hucre.push([]); for (c = 0; c < N; c++) {
-      var b = el('button', 'av-harf', izgara[r][c]); b.type = 'button';
-      (function (r, c, b) { b.onclick = function () { dokun(r, c, b); }; })(r, c, b);
-      hucre[r].push(b); kare.appendChild(b);
-    } }
-    alan.appendChild(kare);
-    var liste = el('div', 'av-liste');
-    yerler.forEach(function (yr) { var e = el('span', 'av-kelime', trBuyuk(yr.k.tr)); yr.etiket = e; liste.appendChild(e); });
-    alan.appendChild(liste);
-    function dokun(r, c, b) {
-      if (!ilk) { ilk = {r: r, c: c, b: b}; b.classList.add('secili'); return; }
-      ilk.b.classList.remove('secili');
-      var bas2 = ilk; ilk = null;
-      var eslesen = yerler.filter(function (yr) {
-        if (yr.bulundu) return false;
-        var sr = yr.r + yr.y[0] * (yr.k.en.length - 1), sc = yr.c + yr.y[1] * (yr.k.en.length - 1);
-        return (bas2.r === yr.r && bas2.c === yr.c && r === sr && c === sc) || (r === yr.r && c === yr.c && bas2.r === sr && bas2.c === sc);
-      })[0];
-      if (!eslesen) {
-        if (bas2.r === r && bas2.c === c) return;
-        hata++;
-        b.classList.add('yanlis'); bas2.b.classList.add('yanlis');
-        setTimeout(function () { b.classList.remove('yanlis'); bas2.b.classList.remove('yanlis'); }, 450);
-        return;
-      }
-      eslesen.bulundu = true; bulunan++;
-      for (var n = 0; n < eslesen.k.en.length; n++) hucre[eslesen.r + eslesen.y[0] * n][eslesen.c + eslesen.y[1] * n].classList.add('bulundu');
-      eslesen.etiket.classList.add('bulundu'); eslesen.etiket.textContent = trBuyuk(eslesen.k.tr) + ' = ' + eslesen.k.en;
-      seslendir(eslesen.k);
-      alan.querySelector('.ust-cubuk .hap').textContent = 'Bulunan ' + bulunan + '/' + TOPLAM;
-      alan.querySelector('.ilerleme i').style.width = (bulunan / TOPLAM * 100) + '%';
-      if (bulunan === TOPLAM) {
-        var sn = Math.round((Date.now() - bas) / 1000);
-        setTimeout(function () { sonuc({baslik: 'Kelime Avı', skor: TOPLAM + '/' + TOPLAM, yildiz: sn <= 90 ? 3 : sn <= 180 ? 2 : 1, not: sn + ' saniyede buldun', tekrar: aviOyna, konfeti: true}); }, 900);
-      }
-    }
-  }
-
-  // ---------- 9. Kulak Avcısı ----------
-  function kulak() {
-    giris('Kulak Avcısı', 'Kelimeyi dinle, doğru resme dokun. Yazı yok, sadece kulağın! 60 saniye.', kulakOyna, true);
-  }
-  function kulakOyna() {
-    var h = havuz(), sira = karistir(h), i = 0, dogru = 0, bitti = false, sure = null;
-    function bitir() {
-      bitti = true;
-      sonuc({baslik: 'Kulak Avcısı', skor: String(dogru), not: '60 saniyede duyup bildiğin kelime · ' + rekor('kulak', dogru), tekrar: kulakOyna, konfeti: dogru >= 10,
-        paylas: 'Dostum İngilizce Kulak Avcısı: 60 saniyede ' + dogru + ' kelimeyi duyarak bildim! 👂 Sen kaç yaparsın?'});
-    }
-    function soru() {
-      if (bitti) return;
-      var k = sira[i % sira.length], hata = false;
-      var siklar = karistir([k].concat(karistir(h.filter(function (x) { return x !== k && x.tr !== k.tr; })).slice(0, 5)));
-      temizle();
-      alan.appendChild(sureliCubuk('✅ ' + dogru, sure ? (60 - sure()) / 60 : 0, sure ? sure() : 60));
-      var kart = el('div', 'soru-kart'); kart.style.padding = '12px';
-      var ipucu = el('div', 'ipucu', 'Dinle ve doğru resme dokun');
-      var d = el('button', 'dinle', '🔊 Tekrar dinle'); d.type = 'button'; d.onclick = function () { seslendir(k); };
-      kart.appendChild(d); kart.appendChild(ipucu);
-      alan.appendChild(kart);
-      var g = el('div', 'siklar uclu'), cevap = false;
-      siklar.forEach(function (s) {
-        var b = el('button', 'sik'); b.type = 'button'; b.appendChild(resim(s));
-        b.onclick = function () {
-          if (cevap || bitti) return;
-          if (s === k) {
-            cevap = true; if (!hata) dogru++;
-            b.classList.add('dogru'); seslendir(k);
-            setTimeout(function () { i++; soru(); }, 650);
-          } else {
-            hata = true; b.classList.add('yanlis'); b.disabled = true;
-            ipucu.textContent = 'İpucu: ' + k.en;
-          }
-        };
-        g.appendChild(b);
-      });
-      alan.appendChild(g);
-      setTimeout(function () { if (!bitti) seslendir(k); }, 200);
-    }
-    soru();
-    sure = sureBaslat(60, alan.querySelector('.sure'), bitir);
-  }
 
   // ---------- başlat ----------
   alan.appendChild(el('div', 'perde', 'Yükleniyor…'));
   fetch(KOK + 'kelimeler.json').then(function (r) { return r.json(); }).then(function (v) {
     HAVUZ = v;
-    ({gunun: gunun, balon: balon, eslestir: eslestir, harf: harf, hizli: hizli, dy: dy, hafiza: hafiza, avi: avi, kulak: kulak})[TUR]();
+    ({gunun: gunun, balon: balon, eslestir: eslestir, harf: harf})[TUR]();
   }).catch(function () {
     temizle(); alan.appendChild(el('div', 'perde', 'Oyun yüklenemedi. Sayfayı yenileyin.'));
   });
