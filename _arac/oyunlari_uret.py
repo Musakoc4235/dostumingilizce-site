@@ -142,7 +142,9 @@ OYUNLAR = [
     },
 ]
 
-GTAG = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDPLSR63"></script>
+GTAG = """<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5319272253292141" crossorigin="anonymous"></script>
+<script>(window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDPLSR63"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18588037825"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
