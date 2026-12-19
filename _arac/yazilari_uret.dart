@@ -198,6 +198,7 @@ String bas(
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18588037825');
+  gtag('config', 'G-XYG5LL34WR');
   /* Mağaza düğmesine tıklama = Google Ads dönüşümü (sitede satın alma yok, satın alma uygulamada). */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="play.google.com"],a[href*="apps.apple.com"]');

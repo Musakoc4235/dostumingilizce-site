@@ -18,6 +18,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18588037825');
+  gtag('config', 'G-XYG5LL34WR');
   /* Mağaza düğmesine tıklama = Google Ads dönüşümü (sitede satın alma yok, satın alma uygulamada). */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="play.google.com"],a[href*="apps.apple.com"]');
@@ -239,7 +240,8 @@ bir kimlik kullanır; bu kimlik kişiyi tanıtmaz ve uygulama silinince sıfırl
 <p><strong>Bu web sitesi</strong> (uygulama değil) kaç kişinin ziyaret ettiğini
 saymak için GoatCounter kullanır. GoatCounter çerez kullanmaz, kişiyi tanıyan bir bilgi
 saklamaz; yalnızca sayfa, tarih, ülke ve hangi siteden gelindiği gibi toplu sayılar
-tutar.</p>
+tutar. Site ayrıca Google Analytics ile ölçülür; bunun çerezleri yalnızca çerez
+penceresinde "Kabul et" derseniz kullanılır.</p>
 <p>Web sitesindeki reklam ve çerezler ayrıca aşağıdaki "Web sitesi: çerezler ve reklam"
 bölümünde anlatılmıştır.</p>
 
@@ -250,6 +252,7 @@ uygulamanın içinde bu araçlar yoktur.</p>
   <tr><th>Araç</th><th>Ne için</th><th>Çerez</th></tr>
   <tr><td>GoatCounter</td><td>Kaç kişinin hangi sayfayı ziyaret ettiğini toplu olarak saymak</td><td>Kullanmaz; izin gerekmez</td></tr>
   <tr><td>Google AdSense</td><td>Sitede (oyunların sonuç ekranı ve yazılar) reklam göstermek</td><td>Yalnızca izin verirseniz</td></tr>
+  <tr><td>Google Analytics (web)</td><td>Ziyaretçilerin siteye nereden geldiğini ve hangi sayfalara baktığını toplu olarak ölçmek</td><td>Yalnızca izin verirseniz; reddederseniz çerezsiz, kişiyi tanımayan sayım</td></tr>
   <tr><td>Google Ads etiketi ve Google Etiket Yöneticisi</td><td>Uygulamanın reklamlarının işe yarayıp yaramadığını ölçmek (ör. mağaza düğmesine tıklama)</td><td>Yalnızca izin verirseniz</td></tr>
   <tr><td>Tarayıcı belleği (localStorage)</td><td>Oyun rekorlarınızı, günün oyununun sonucunu ve çerez tercihinizi hatırlamak</td><td>Cihazınızda kalır, bize gönderilmez</td></tr>
 </table></div>
@@ -317,12 +320,12 @@ giriş yapıp geri yükleyebilirsiniz.</p>
   <tr><td>Uygulamada çocuğun adı, yaşı ve ilerlemesi</td><td>Yalnızca telefonda durur, bize ulaşmaz; tarafımızca işlenmez</td><td>—</td></tr>
   <tr><td>İsimsiz kullanım ölçümü (uygulama, Google Analytics for Firebase): rastgele kurulum kimliği, cihaz modeli, ülke, açılan ekran ve biten ders sayıları</td><td>Uygulamayı iyileştirmek, hataları bulmak</td><td>Meşru menfaat (md. 5/2-f)</td></tr>
   <tr><td>Reklam gösterimi için gereken teknik bilgiler (uygulamada AdMob, sitede AdSense): IP adresi, cihaz/tarayıcı türü</td><td>Ücretsiz içeriği finanse eden reklamları göstermek</td><td>Meşru menfaat (md. 5/2-f); sitedeki reklam çerezleri için açık rıza (md. 5/1)</td></tr>
-  <tr><td>Web sitesinde ölçüm çerezleri (Google Ads etiketi)</td><td>Reklamlarımızın etkisini ölçmek</td><td>Açık rıza (md. 5/1) — çerez penceresinde "Kabul et"</td></tr>
+  <tr><td>Web sitesinde ölçüm çerezleri (Google Analytics, Google Ads etiketi)</td><td>Site ziyaretlerini ve reklamlarımızın etkisini ölçmek</td><td>Açık rıza (md. 5/1) — çerez penceresinde "Kabul et"</td></tr>
   <tr><td>Abonelik kaydı (sipariş numarası, ürün, tarih; ödeme bilgisi bize gelmez)</td><td>Aboneliği sağlamak, yasal kayıt ve vergi yükümlülükleri</td><td>Sözleşmenin ifası (md. 5/2-c), hukuki yükümlülük (md. 5/2-ç)</td></tr>
   <tr><td>Bize e-posta yazarsanız e-posta adresiniz ve mesajınız</td><td>Sorunuzu cevaplamak</td><td>Meşru menfaat (md. 5/2-f)</td></tr>
 </table></div>
 <p><strong>Yurt dışına aktarım:</strong> Ölçüm, reklam ve ödeme hizmetleri Google
-(Google Play, Firebase, AdMob, AdSense, Google Ads) ve Apple tarafından sağlanır; bu
+(Google Play, Firebase, Google Analytics, AdMob, AdSense, Google Ads) ve Apple tarafından sağlanır; bu
 şirketlerin sunucuları yurt dışındadır. Bu nedenle yukarıdaki teknik veriler bu
 hizmet sağlayıcılara ve yurt dışındaki sunucularına aktarılır (KVKK md. 9). Web
 sitesindeki reklam ve ölçüm çerezleri yalnızca açık rızanızla çalışır. Google hesabı
