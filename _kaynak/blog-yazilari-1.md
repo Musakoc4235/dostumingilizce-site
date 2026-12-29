@@ -165,6 +165,8 @@ Bu adımları uygularken elinizin altında hazır dersler olsun isterseniz **Dos
 - **Kelimeyi nesneyle eşleştirin.** "Apple" derken elmayı gösterin. Çocuk Türkçesini düşünmeden doğrudan nesneyle bağ kurar.
 - **Haftada bir küçük oyun yapın.** Siz Türkçesini söyleyin, o İngilizcesini söylesin. Bildiği her kelime için bir yıldız çizin.
 
+Sayıları 10'dan öteye taşımak isterseniz [1'den 100'e İngilizce sayılar tablosunda](/yazilar/ingilizce-sayilar-1-100-yazilisi-okunusu/) her sayıyı sesli dinleyebilirsiniz.
+
 Bu kelimelerin doğru telaffuzlarını dinlemek ve oyunlarla pekiştirmek için **Dostum İngilizce** uygulamasını ücretsiz indirebilirsiniz.
 
 ====================================================================

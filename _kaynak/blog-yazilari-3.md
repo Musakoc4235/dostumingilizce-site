@@ -10,15 +10,17 @@ hedefliyor.
 ## YAZI 1
 
 - slug: ingilizce-sayilar-1-100-yazilisi-okunusu
-- başlık: İngilizce Sayılar 1'den 100'e: Yazılışı ve Okunuşu (Tam Liste)
-- meta açıklama: 1'den 100'e kadar İngilizce sayıların yazılışı ve Türkçe okunuşu tek sayfada. 21, 45, 83 gibi sayıları yazmanın kuralı, yüzler ve binler.
+- başlık: İngilizce Sayılar 1'den 100'e: Yazılışı, Okunuşu (Sesli)
+- meta açıklama: 1'den 100'e İngilizce sayıların tam tablosu: yazılışı, Türkçe okunuşu ve dokununca çalan sesi. 55, 83, 101 nasıl yazılır? Kuralı 1 dakikada öğrenin.
 - tarih: 2026-12-15
+- güncellendi: 2026-12-29
+- sesler: sayi
 
 İÇERİK
 
 # İngilizce Sayılar 1'den 100'e: Yazılışı ve Okunuşu
 
-"83 İngilizce nasıl yazılır?", "24'ün okunuşu ne?" Bu sorulara cevap vermek için 100 sayıyı tek tek ezberlemeye gerek yok. 1'den 20'ye kadar olan sayıları ve 8 tane onluk sayıyı bildiğinizde, 100'e kadar her sayıyı kendiniz kurabilirsiniz. Bu sayfada önce kuralı, sonra 1'den 100'e kadar tam listeyi bulacaksınız.
+"83 İngilizce nasıl yazılır?", "24'ün okunuşu ne?" Bu sorulara cevap vermek için 100 sayıyı tek tek ezberlemeye gerek yok. 1'den 20'ye kadar olan sayıları ve 8 tane onluk sayıyı bildiğinizde, 100'e kadar her sayıyı kendiniz kurabilirsiniz. Bu sayfada önce kuralı, sonra 1'den 100'e kadar tam listeyi bulacaksınız. **Tablolarda 🔊 işaretine dokunun, sayının okunuşunu ana dili İngilizce olan sesten dinleyin.**
 
 ## Kural: onluk + tire + birlik
 

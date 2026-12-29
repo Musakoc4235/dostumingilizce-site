@@ -180,6 +180,8 @@ Her güne bir etkinlik bağlayın: Pazartesi okul, Cumartesi park, Pazar aile zi
 - **My birthday is in March.** (Doğum günüm Mart'ta.)
 - **I like summer.** (Yazı severim.)
 
+Ayın kaçı olduğunu söylemek için sayılara da ihtiyacınız olacak: [1'den 100'e İngilizce sayılar](/yazilar/ingilizce-sayilar-1-100-yazilisi-okunusu/) yazısında hepsini sesli dinleyebilirsiniz.
+
 Günleri ve ayları sesli dinleyip oyunlarla tekrar etmek için **Dostum İngilizce** uygulamasını ücretsiz indirebilirsiniz.
 
 ====================================================================

@@ -29,6 +29,9 @@ const aylar = [
 class Yazi {
   String slug = '', baslik = '', aciklama = '', tarih = varsayilanTarih;
   String guncellendi = '';
+  /// "- sesler: sayi" ise tablolardaki 1-100 sayıların yanına dinleme
+  /// düğmesi konur (yazilar/ses/sayi/N.mp3, üretici: _arac/sayi_sesleri.py).
+  String sesler = '';
   String h1 = '', govde = '';
   /// Son değişiklik tarihi: "- güncellendi:" satırı varsa o, yoksa yayın tarihi.
   String get sonTarih => guncellendi.isEmpty ? tarih : guncellendi;
@@ -63,7 +66,7 @@ List<String> hucreler(String satir) {
 
 /// Yazı metnini (basit Markdown) HTML'e çevirir. İlk "# " satırı h1 olarak
 /// ayrı döner.
-(String, String) cevir(List<String> satirlar) {
+(String, String) cevir(List<String> satirlar, [String sesler = '']) {
   final b = StringBuffer();
   var h1 = '';
   var i = 0;
@@ -89,7 +92,14 @@ List<String> hucreler(String satir) {
       b.writeln('<tbody>');
       while (i < satirlar.length && satirlar[i].trim().startsWith('|')) {
         final h = hucreler(satirlar[i]);
-        b.writeln('<tr>${h.map((x) => '<td>${satirIci(x)}</td>').join()}</tr>');
+        final no = int.tryParse(h.first) ?? 0;
+        final sesli = sesler.isNotEmpty && no >= 1 && no <= 100 && h.length > 1;
+        b.writeln('<tr>${[
+          for (final (k, x) in h.indexed)
+            sesli && k == 1
+                ? '<td>${satirIci(x)} <button class="dinle" type="button" data-ses="/yazilar/ses/$sesler/$no.mp3" aria-label="${nitelik(x)} dinle">🔊</button></td>'
+                : '<td>${satirIci(x)}</td>'
+        ].join()}</tr>');
         i++;
       }
       b.writeln('</tbody></table></div>');
@@ -138,13 +148,15 @@ List<Yazi> oku(File f) {
           y.tarih = deger;
         case 'güncellendi':
           y.guncellendi = deger;
+        case 'sesler':
+          y.sesler = deger;
       }
     }
     if (y.slug.isEmpty || y.baslik.isEmpty || y.aciklama.isEmpty) {
       stderr.writeln('UYARI: ${f.path} içinde eksik bilgili yazı atlandı.');
       continue;
     }
-    final (h1, govde) = cevir(satirlar.sublist(ic + 1));
+    final (h1, govde) = cevir(satirlar.sublist(ic + 1), y.sesler);
     y.h1 = h1.isEmpty ? y.baslik : h1;
     y.govde = govde;
     sonuc.add(y);
@@ -267,6 +279,27 @@ const yayinci = {
   'logo': {'@type': 'ImageObject', 'url': '$site/img/ikon.png'}
 };
 
+const dinleBetik = '''
+<script>
+  /* Tablodaki dinleme düğmeleri: ses yalnızca dokununca indirilir. */
+  (function () {
+    var calan = null, dugme = null;
+    function bitti() { if (dugme) dugme.classList.remove('caliyor'); }
+    document.addEventListener('click', function (e) {
+      var d = e.target.closest && e.target.closest('.dinle');
+      if (!d) return;
+      if (calan) calan.pause();
+      bitti();
+      dugme = d;
+      calan = new Audio(d.getAttribute('data-ses'));
+      calan.onended = bitti;
+      d.classList.add('caliyor');
+      calan.play().catch(bitti);
+    });
+  })();
+</script>
+''';
+
 String yaziSayfasi(Yazi y, List<Yazi> digerleri) {
   final veri = [
     {
@@ -318,7 +351,7 @@ ${digerleri.map((d) => '      <li><a href="/yazilar/${d.slug}/">${kacis(d.baslik
   </section>
 </main>
 
-$son''';
+${y.sesler.isEmpty ? '' : dinleBetik}$son''';
 }
 
 String listeSayfasi(List<Yazi> yazilar) {
@@ -420,6 +453,8 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr:nth-child(even){background:var(--zemin2)}
 td:first-child{font-weight:800}
 @media (max-width:480px){table{font-size:16px}th,td{padding:10px 12px}}
+.dinle{border:0;background:var(--mor-acik);border-radius:99px;min-width:40px;height:36px;padding:0 8px;margin-left:6px;font-size:16px;line-height:1;cursor:pointer;vertical-align:middle}
+.dinle:hover,.dinle.caliyor{background:var(--mor)}
 
 /* İndirme kutusu */
 .indir{margin:48px 0 0;background:linear-gradient(150deg,#8b5cf6,#5b21b6);color:#fff;border-radius:26px;padding:34px 24px;text-align:center}
