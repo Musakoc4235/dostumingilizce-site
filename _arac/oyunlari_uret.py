@@ -191,8 +191,8 @@ def magaza(kaynak):
 </div>"""
 
 
-def sayfa(baslik, aciklama, yol, govde, ldjson):
-    url = f"{SITE}/oyunlar/{yol + '/' if yol else ''}"
+def sayfa(baslik, aciklama, yol, govde, ldjson, bolum="oyunlar", resim="/img/paylasim.png", ek=""):
+    url = f"{SITE}/{bolum}/{yol + '/' if yol else ''}"
     e = html.escape
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ldjson)
     return f"""<!doctype html>
@@ -211,7 +211,7 @@ def sayfa(baslik, aciklama, yol, govde, ldjson):
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}">
-<meta property="og:image" content="{SITE}/img/paylasim.png">
+<meta property="og:image" content="{SITE}{resim}">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7c3aed">
@@ -220,7 +220,7 @@ def sayfa(baslik, aciklama, yol, govde, ldjson):
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/yazilar/stil.css">
 <link rel="stylesheet" href="/oyunlar/oyun.css">
-{ld}
+{ek}{ld}
 </head>
 <body class="oyun-sayfa">
 
@@ -229,6 +229,7 @@ def sayfa(baslik, aciklama, yol, govde, ldjson):
     <a class="marka" href="/"><img src="/img/ikon.png" alt="" width="36" height="36">Dostum İngilizce</a>
     <nav>
       <a href="/oyunlar/">Oyunlar</a>
+      <a href="/kitaplar/">Kitaplar</a>
       <a href="/yazilar/">Yazılar</a>
       <a class="genis" href="/">Uygulama</a>
     </nav>
@@ -252,6 +253,7 @@ def sayfa(baslik, aciklama, yol, govde, ldjson):
     <div class="linkler">
       <a href="/">Ana sayfa</a>
       <a href="/oyunlar/">Oyunlar</a>
+      <a href="/kitaplar/">Kitaplar</a>
       <a href="/yazilar/">Yazılar</a>
       <a href="/gizlilik.html">Gizlilik Politikası</a>
       <a href="mailto:dostumingilizce@dostumingilizce.com">dostumingilizce@dostumingilizce.com</a>

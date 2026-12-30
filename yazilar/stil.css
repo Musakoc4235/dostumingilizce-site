@@ -18,7 +18,8 @@ a{color:var(--mor)}
 .ust nav{display:flex;gap:20px}
 .ust nav a{color:var(--soluk);text-decoration:none;font-weight:700;font-size:15px}
 .ust nav a:hover{color:var(--mor)}
-@media (max-width:420px){.marka{font-size:17px}.ust nav .genis{display:none}}
+@media (max-width:560px){.ust nav .genis{display:none}}
+@media (max-width:420px){.marka{font-size:15px;gap:7px}.marka img{width:30px;height:30px}.ust .kap{padding:0 14px;gap:8px}.ust nav{gap:11px}.ust nav a{font-size:14px}}
 
 /* Yazı */
 main{padding-top:28px;padding-bottom:64px}

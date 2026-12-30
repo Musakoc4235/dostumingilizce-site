@@ -179,6 +179,12 @@ footer .linkler{display:flex;flex-wrap:wrap;gap:10px 22px}
 footer .sosyal{display:flex;gap:10px}
 footer .sosyal a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
 footer .sosyal a:hover{background:#7c3aed}
+.kitap-raf{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,28px);max-width:820px;margin:0 auto 22px}
+.kitap-raf a{text-decoration:none;color:var(--yazi);text-align:center}
+.kitap-raf img{width:100%;height:auto;border-radius:5px 14px 14px 5px;box-shadow:-4px 4px 0 #e9e2fb,0 16px 30px -14px rgba(30,10,80,.6);transition:transform .18s}
+.kitap-raf a:hover img{transform:translateY(-5px)}
+.kitap-raf b{display:block;font-weight:900;font-size:clamp(14px,2.6vw,19px);line-height:1.25;margin:14px 0 2px}
+.kitap-raf span{color:var(--soluk);font-weight:700;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -192,6 +198,7 @@ footer .sosyal a:hover{background:#7c3aed}
       <a href="#veli">Veliler için</a>
       <a href="#sss">Sorular</a>
       <a href="oyunlar/">Oyunlar</a>
+      <a href="kitaplar/">Kitaplar</a>
       <a href="yazilar/">Yazılar</a>
     </nav>
   </div>
@@ -346,6 +353,18 @@ footer .sosyal a:hover{background:#7c3aed}
   </div>
 </section>
 
+<section class="bolum" id="kitaplar" style="padding-top:0">
+  <div class="kap">
+    <div class="baslik"><h2>Ücretsiz İngilizce hikâye kitapları</h2><p>Sayfayı çevirin, sesli dinleyin, birlikte okuyun.</p></div>
+    <div class="kitap-raf">
+      <a href="kitaplar/palamudum-nerede/"><img src="kitaplar/palamudum-nerede/kapak.webp" width="900" height="1200" loading="lazy" alt="Where Is My Acorn? kitap kapağı"><b>Where Is My Acorn?</b><span>Okul öncesi</span></a>
+      <a href="kitaplar/nuttynin-kar-gunu/"><img src="kitaplar/nuttynin-kar-gunu/kapak.webp" width="900" height="1200" loading="lazy" alt="Nutty's Snow Day kitap kapağı"><b>Nutty's Snow Day</b><span>2-4. sınıf</span></a>
+      <a href="kitaplar/marti-simidimi-caldi/"><img src="kitaplar/marti-simidimi-caldi/kapak.webp" width="900" height="1200" loading="lazy" alt="A Seagull Stole My Simit! kitap kapağı"><b>A Seagull Stole My Simit!</b><span>5-6. sınıf</span></a>
+    </div>
+    <p class="rehber-hepsi"><a href="kitaplar/">Bütün kitaplar →</a></p>
+  </div>
+</section>
+
 <section class="bolum" id="oyunlar" style="padding-top:0">
   <div class="kap">
     <div class="baslik"><h2>Ücretsiz İngilizce oyunları</h2><p>Tarayıcıda hemen oynayın. 13 oyunun hepsi uygulamada.</p></div>
@@ -417,6 +436,7 @@ footer .sosyal a:hover{background:#7c3aed}
     </div>
     <div class="linkler">
       <a href="oyunlar/">Oyunlar</a>
+      <a href="kitaplar/">Kitaplar</a>
       <a href="yazilar/">Yazılar</a>
       <a href="gizlilik.html">Gizlilik Politikası</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Kullanım Koşulları</a>

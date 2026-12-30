@@ -246,6 +246,7 @@ ${veri.map((v) => '<script type="application/ld+json">${jsonEncode(v).replaceAll
     <a class="marka" href="/"><img src="/img/ikon.png" alt="" width="36" height="36">Dostum İngilizce</a>
     <nav>
       <a href="/oyunlar/">Oyunlar</a>
+      <a href="/kitaplar/">Kitaplar</a>
       <a href="/yazilar/">Yazılar</a>
       <a class="genis" href="/">Uygulama</a>
     </nav>
@@ -267,6 +268,7 @@ const son = '''
     <div class="linkler">
       <a href="/">Ana sayfa</a>
       <a href="/oyunlar/">Oyunlar</a>
+      <a href="/kitaplar/">Kitaplar</a>
       <a href="/yazilar/">Yazılar</a>
       <a href="/gizlilik.html">Gizlilik Politikası</a>
       <a href="mailto:dostumingilizce@dostumingilizce.com">dostumingilizce@dostumingilizce.com</a>
