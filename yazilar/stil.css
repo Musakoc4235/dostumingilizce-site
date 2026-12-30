@@ -85,3 +85,6 @@ footer .kap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-betw
 footer a{color:#fff;text-decoration:none;font-weight:700}
 footer a:hover{text-decoration:underline}
 footer .linkler{display:flex;flex-wrap:wrap;gap:10px 22px}
+footer .sosyal{display:flex;gap:10px}
+footer .sosyal a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+footer .sosyal a:hover{background:#7c3aed}
