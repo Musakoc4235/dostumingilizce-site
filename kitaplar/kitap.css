@@ -6,8 +6,10 @@
 .syf>img{width:100%;height:auto;aspect-ratio:3/2;background:#e9e4f7}
 .metin{padding:16px 20px 18px;text-align:center;min-height:142px;display:flex;flex-direction:column;justify-content:center}
 .kitap .en{font-size:clamp(20px,3.7vw,27px);line-height:1.42;font-weight:800;margin:0;color:#1f1633;cursor:pointer}
-.kitap .en span{border-radius:8px;padding:1px 3px;margin:0 -3px;transition:background .12s}
+.kitap .tr{cursor:pointer}
+.kitap .en span,.kitap .tr span{border-radius:8px;padding:1px 3px;margin:0 -3px;transition:background .12s}
 .kitap .en span.oku{background:#fde047}
+.kitap .tr span.oku{background:#ddd0ff}
 .kitap .tr{font-size:clamp(15px,2.5vw,18px);line-height:1.45;color:#6d28d9;font-weight:700;margin:8px 0 0}
 /* JS açıkken tek tek sayfa */
 .canli .syf{display:none;margin:0}

@@ -14,29 +14,33 @@
   var V = JSON.parse(document.getElementById('kitap-veri').textContent);
   var S = [].slice.call(K.querySelectorAll('.syf')), N = S.length, q = function (s) { return K.querySelector(s); };
   // Kelimeleri tek tek işaretle
-  S.forEach(function (s, i) {
-    var p = s.querySelector('.en'); if (!p) return;
+  S.forEach(function (s) { ['en', 'tr'].forEach(function (dil) {
+    var p = s.querySelector('.' + dil); if (!p) return;
     var cumle = 0, w = p.textContent.trim().split(/\s+/); p.textContent = '';
     w.forEach(function (k, j) {
       var x = document.createElement('span'); x.textContent = k; x.dataset.c = cumle;
       p.appendChild(x); p.appendChild(document.createTextNode(' '));
-      if (/[.!?]["”]?$/.test(k) && !/^[a-z]/.test(w[j + 1] || '')) { if (!/["”]$/.test(k) || !/^(Nutty|Cat|Mouse) (said|says)/.test(w.slice(j + 1, j + 3).join(' '))) cumle++; }
+      if (/[.!?]["”]?$/.test(k) && !/^[a-zçğıöşü]/.test(w[j + 1] || '')) { if (!/["”]$/.test(k) || !/^(Nutty|Cat|Mouse) (said|says)/.test(w.slice(j + 1, j + 3).join(' '))) cumle++; }
     });
     p.title = 'Dinlemek için cümleye dokun';
     p.onclick = function (e) {
-      var x = e.target.closest('span'); if (!x) return oku();
+      var x = e.target.closest('span'); if (!x) return oku(null, null, dil);
       var ayni = [].filter.call(p.children, function (y) { return y.dataset.c === x.dataset.c; }), h = [].slice.call(p.children);
-      oku(h.indexOf(ayni[0]), h.indexOf(ayni[ayni.length - 1]));
+      oku(h.indexOf(ayni[0]), h.indexOf(ayni[ayni.length - 1]), dil);
     };
-  });
+  }); });
   function sus() { clearTimeout(bekle); cancelAnimationFrame(saat); ses.pause(); ses.onended = null; ses.onloadedmetadata = null; if (an) S[an].querySelectorAll('.oku').forEach(function (x) { x.classList.remove('oku'); }); dugme(false); }
   function dugme(c) { q('[data-is=dinle]').textContent = c ? '⏸ Durdur' : '🔊 Dinle'; }
-  function oku(a, b) {
-    sus(); kelimeSesi.pause();
-    var z = V.zaman[an - 1]; if (!z) return;
-    var h = S[an].querySelectorAll('.en span'), bas = a ? z[a][0] : 0, son = b != null && b < z.length - 1 ? z[b][1] + .06 : 0, sayfa = an;
-    ses.src = V.yol + an + '.mp3'; dugme(true);
-    function bitti() { sus(); if (otomatik && a == null) bekle = setTimeout(function () { if (an === sayfa) git(an + 1); }, 900); }
+  /* dil 'tr' ise Türkçe çeviriyi okur. Türkçesi açıkken sayfa önce İngilizce, sonra Türkçe okunur. */
+  function oku(a, b, dil) {
+    dil = dil || 'en'; sus(); kelimeSesi.pause();
+    var z = (dil === 'tr' ? V.zamanTr : V.zaman)[an - 1]; if (!z) return;
+    var h = S[an].querySelectorAll('.' + dil + ' span'), bas = a ? z[a][0] : 0, son = b != null && b < z.length - 1 ? z[b][1] + .06 : 0, sayfa = an;
+    ses.src = V.yol + (dil === 'tr' ? 'tr-' : '') + an + '.mp3'; dugme(true);
+    function bitti() {
+      sus(); if (a != null) return;
+      if (dil === 'en' && K.classList.contains('trli')) { bekle = setTimeout(function () { if (an === sayfa) oku(null, null, 'tr'); }, 350); return; }
+      if (otomatik) bekle = setTimeout(function () { if (an === sayfa) git(an + 1); }, 900); }
     ses.onended = bitti;
     function tik() {
       var t = ses.currentTime + .04;
@@ -67,7 +71,7 @@
     basla: function () { if (!K.classList.contains('tam')) isler.tam(q('[data-is=tam]')); git(1); olay('kitap-basladi-' + V.kod); },
     geri: function () { git(an - 1); }, ileri: function () { git(an + 1); },
     dinle: function () { ses.paused ? oku() : sus(); },
-    tr: function (b) { b.setAttribute('aria-pressed', K.classList.toggle('trli')); },
+    tr: function (b) { var t = K.classList.toggle('trli'); b.setAttribute('aria-pressed', t); if (t) oku(null, null, 'tr'); else sus(); },
     oto: function (b) { otomatik = !otomatik; b.setAttribute('aria-pressed', otomatik); if (otomatik) oku(); else clearTimeout(bekle); },
     tam: function (b) { var t = K.classList.toggle('tam'); b.setAttribute('aria-pressed', t); b.textContent = t ? '✕ Kapat' : '⛶ Büyüt'; document.documentElement.style.overflow = t ? 'hidden' : ''; }
   };

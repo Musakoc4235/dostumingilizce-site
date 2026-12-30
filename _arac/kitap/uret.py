@@ -1,4 +1,4 @@
-"""Kitap sayfalarını üretir: py -X utf8 _arac/kitap/uret.py   (sıra: ciz.py, sesler.py, kapak_pdf.py, uret.py)
+"""Kitap sayfalarını üretir: py -X utf8 _arac/kitap/uret.py   (sıra: ciz.py, sesler.py, sesler_tr.py, kapak_pdf.py, uret.py)
 Şablon (üst menü, alt bilgi, ölçüm kodu) _arac/oyunlari_uret.py'den gelir."""
 import html, json, os, sys
 BU = os.path.dirname(os.path.abspath(__file__)); KOK = os.path.dirname(os.path.dirname(BU)); sys.path.insert(0, BU)
@@ -6,7 +6,7 @@ import kitaplar
 O = {"__file__": os.path.join(KOK, "_arac", "oyunlari_uret.py")}
 exec(compile(open(O["__file__"], encoding="utf-8").read().split('\nyaz(os.path.join(KOK, "oyunlar"')[0], "oyunlari_uret", "exec"), O)
 SITE, TARIH, e = O["SITE"], "2026-12-30", html.escape; KT, SV = kitaplar.KITAPLAR, kitaplar.SEVIYE
-EK = '<link rel="stylesheet" href="/kitaplar/kitap.css">\n'
+EK = '<link rel="stylesheet" href="/kitaplar/kitap.css?v=2">\n'
 KUTU = "📲 Sincapla İngilizceye uygulamada devam et"
 def kirinti(son=None):
     o = [("Ana sayfa", f"{SITE}/"), ("Kitaplar", f"{SITE}/kitaplar/")] + ([son] if son else [])
@@ -17,7 +17,7 @@ def kitap_ld(k): return {"@context": "https://schema.org", "@type": "Book", "nam
 def kart(k, h="b"): return f'<a href="/kitaplar/{k["yol"]}/"><img src="/kitaplar/{k["yol"]}/kapak.webp" width="900" height="1200" loading="lazy" alt="{e(k["en"])} ({e(k["tr"])}) kitap kapağı"><b>{e(k["en"])}</b><span>{e(k["tr"])}</span></a>'
 def kitap_sayfasi(i, k):
     sv = SV[k["seviye"]]; y = f"/kitaplar/{k['yol']}/"; n = len(k["s"]); sn = KT[(i+1) % len(KT)]
-    veri = dict(kod=k["yol"], yol=y, zaman=json.load(open(os.path.join(KOK, "kitaplar", k["yol"], "zaman.json"))), soru=k["soru"], sonraki=[f"/kitaplar/{sn['yol']}/", sn["en"]])
+    veri = dict(kod=k["yol"], yol=y, zaman=json.load(open(os.path.join(KOK, "kitaplar", k["yol"], "zaman.json"))), zamanTr=json.load(open(os.path.join(KOK, "kitaplar", k["yol"], "zaman-tr.json"))), soru=k["soru"], sonraki=[f"/kitaplar/{sn['yol']}/", sn["en"]])
     syf = "".join(f'<section class="syf"><img src="{y}{j}.webp" width="1200" height="800" loading="lazy" alt="{e(s["tr"])}"><div class="metin"><p class="en" lang="en">{e(s["en"])}</p><p class="tr">{e(s["tr"])}</p></div></section>\n' for j, s in enumerate(k["s"], 1))
     kel = "".join(f'<li><button type="button" data-ses="{y}k-{j}.mp3"><b lang="en">{e(a)}</b><small>🔊 {e(b)}</small></button></li>' for j, (a, b) in enumerate(k["kel"], 1))
     tam = "".join(f'<p><span lang="en">{e(s["en"])}</span><i>{e(s["tr"])}</i></p>' for s in k["s"])
@@ -30,10 +30,10 @@ def kitap_sayfasi(i, k):
 <section class="syf kapak"><img src="{y}kapak.webp" width="900" height="1200" alt="{e(k["en"])} kitap kapağı"><button type="button" class="basla" data-is="basla">▶ Okumaya başla</button></section>
 {syf}<section class="syf son"><div class="sorular"><h2>The End!</h2></div></section>
 </div>
-<div class="kumanda"><button type="button" class="ok" data-is="geri" aria-label="Önceki sayfa">◀</button><div class="orta"><button type="button" data-is="dinle">🔊 Dinle</button><button type="button" data-is="tr" aria-pressed="false">Türkçesi</button><button type="button" data-is="oto" aria-pressed="false">Otomatik</button><button type="button" data-is="tam" aria-pressed="false">⛶ Büyüt</button><span class="no"></span></div><button type="button" class="ok" data-is="ileri" aria-label="Sonraki sayfa">▶</button></div>
+<div class="kumanda"><button type="button" class="ok" data-is="geri" aria-label="Önceki sayfa">◀</button><div class="orta"><button type="button" data-is="dinle">🔊 Dinle</button><button type="button" data-is="tr" aria-pressed="false">🐿️ Türkçesi</button><button type="button" data-is="oto" aria-pressed="false">Otomatik</button><button type="button" data-is="tam" aria-pressed="false">⛶ Büyüt</button><span class="no"></span></div><button type="button" class="ok" data-is="ileri" aria-label="Sonraki sayfa">▶</button></div>
 </div>
 <script type="application/json" id="kitap-veri">{json.dumps(veri, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>
-<script src="/kitaplar/kitap.js" defer></script>
+<script src="/kitaplar/kitap.js?v=2" defer></script>
 <div class="kitap-dugme"><a href="{y}{k["yol"]}.pdf" target="_blank" data-goatcounter-click="kitap-pdf-{k["yol"]}">🖨️ Yazdırılabilir PDF</a><a href="/kitaplar/">📚 Bütün kitaplar</a></div>
 <article class="yazi">
 <h2>Kitap hakkında</h2>
@@ -62,7 +62,7 @@ def liste():
 {bol}
 <article class="yazi">
 <h2>Kitaplar nasıl okunur?</h2>
-<p>Kapağa dokununca kitap açılır ve ilk sayfa sesli okunur. Okunan kelime sarı renkle işaretlenir, böylece çocuk sesi ve yazıyı aynı anda takip eder. Anlamadığınız cümleye dokunursanız yalnızca o cümle tekrar okunur. "Türkçesi" düğmesi çeviriyi açar, "Otomatik" düğmesi sayfaları kendisi çevirir.</p>
+<p>Kapağa dokununca kitap açılır ve ilk sayfa sesli okunur. Okunan kelime sarı renkle işaretlenir, böylece çocuk sesi ve yazıyı aynı anda takip eder. Anlamadığınız cümleye dokunursanız yalnızca o cümle tekrar okunur. "Türkçesi" düğmesine basınca çeviri açılır ve sincap cümleyi Türkçe okur. Açık kaldığı sürece her sayfa önce İngilizce, sonra Türkçe okunur. "Otomatik" düğmesi sayfaları kendisi çevirir.</p>
 <p>Her kitabın sonunda dört kısa soru var. Ekransız okumak isterseniz kitap sayfasındaki "Yazdırılabilir PDF" düğmesiyle kitabın çıktısını alabilirsiniz. PDF'in son sayfasında kelime listesi ve sorular da bulunur.</p>
 <h2>Hangi kitaptan başlamalı?</h2>
 <ul>
